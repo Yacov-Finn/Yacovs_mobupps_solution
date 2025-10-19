@@ -1,0 +1,11 @@
+paths:
+  # Default data folder (overridable by DATA_ROOT env var)
+  data_root: data
+
+similarity:
+  # Relative to data_root
+  path_v1: mock_embeddings_v1.pkl
+  path_v2: mock_embeddings_v2.pkl
+
+# % of traffic going to v1 when version not provided
+ab_split_v1: 70

@@ -1,0 +1,17 @@
+name: mobupps
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: mobupps-api
+    ports:
+      - "8000:8000"
+    environment:
+      CONFIG_PATH: "/app/src/config/config.yaml"
+      DATA_ROOT: "/app/data"
+      LOG_LEVEL: "INFO"
+    volumes:
+      # Optional: mount real data. If absent, your service's fallback still works.
+      - ../data:/app/data:ro
+    restart: unless-stopped
